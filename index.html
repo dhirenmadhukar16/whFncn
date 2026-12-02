@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin">
+  <meta name="color-scheme" content="light"><title>WhiteFox · Finance</title>
+  <link rel="stylesheet" href="./finance.css?v=20261202"><script defer src="./finance.js?v=20261202"></script>
+</head>
+<body>
+  <section id="login" class="login-layout">
+    <div class="login-story"><div class="brand"><span class="brand-icon">W</span> WhiteFox <span class="division">FINANCE</span></div>
+      <div><span class="eyebrow">THE NUMBERS, ALL TOGETHER</span><h1>Every store.<br>Every day.<br><em>A clearer picture.</em></h1><p>Orders, sales and collections in one workspace for your Finance team.</p></div>
+      <span class="story-footer">WhiteFox Finance · India Standard Time</span>
+    </div>
+    <form id="loginForm" class="login-card"><span class="eyebrow purple">FINANCE WORKSPACE</span><h2>Welcome back</h2><p class="muted">Sign in with your Finance or Admin account.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@whitefox.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert" hidden></p><button id="loginButton" class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      <p class="login-note">Finance accounts are created by Admin. Reports are read only.</p>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <header class="topbar"><div class="brand"><span class="brand-icon">W</span> WhiteFox <span class="division">FINANCE</span></div>
+      <div class="account"><span id="accountName"></span><span id="roleLabel" class="pill"></span><button id="logout" class="text-button">Sign out</button></div></header>
+    <main class="workspace">
+      <div class="page-heading"><div><div class="eyebrow purple">FINANCE WORKSPACE</div><h1>Store performance</h1><p class="muted">A daily view of orders, sales and money received.</p></div><div class="heading-actions"><span id="updated" class="muted small"></span><button id="refresh" class="secondary">↻ Refresh</button></div></div>
+      <nav class="tabs" aria-label="Finance sections"><button data-tab="overview" class="active" aria-current="page">Overview</button><button data-tab="orders">Orders</button><button data-tab="accounts" id="accountsTab" hidden>Finance accounts</button></nav>
+      <section id="filters" class="filter-card" aria-label="Report filters">
+        <div class="quick-dates"><button data-range="today" class="selected">Today</button><button data-range="yesterday">Yesterday</button><button data-range="week">Last 7 days</button><button data-range="month">This month</button><button data-range="lastMonth">Last month</button><button data-range="year">This year</button></div>
+        <form id="filterForm" class="filter-inputs"><label>From date<input id="fromDate" type="date" required min="2000-01-01" max="2100-12-31"></label><label>To date<input id="toDate" type="date" required min="2000-01-01" max="2100-12-31"></label><label class="store-select">Store<select id="store"><option value="">All stores</option></select></label><button class="primary" type="submit">Apply filters</button><span class="timezone">Dates in IST</span></form>
+      </section>
+      <div id="error" class="error banner" role="alert" hidden></div><div id="loading" class="loading" role="status" hidden><span class="spinner"></span> Loading your report…</div>
+      <section id="overview" aria-label="Finance overview">
+        <div class="metrics" id="metrics"></div>
+        <div class="report-note"><strong>Reading this report:</strong> Sales follow the order booking date. Collections follow payment date and may belong to older orders. Dues are the <strong>current</strong> customer balance on orders booked in the selected range. Collections are recorded customer receipts, not a physical cash count.</div>
+        <section class="panel"><div class="panel-heading"><div><h2>By store</h2><p class="muted small">Select a store to open its orders.</p></div><button id="exportDaily" class="secondary">↓ Daily store CSV</button></div><div class="table-wrap"><table><thead><tr><th>Store</th><th>Orders</th><th>Gross</th><th>Discount</th><th>GST</th><th>Net bill total</th><th>Received</th><th>Refunded</th><th>Net received</th><th>Current dues*</th></tr></thead><tbody id="storeRows"></tbody></table></div></section>
+        <div class="split-panels"><section class="panel"><div class="panel-heading"><div><h2>Day by day</h2><p class="muted small">Sales and receipts for each date, including days with no activity.</p></div></div><div class="table-wrap daily-table"><table><thead><tr><th>Date</th><th>Orders</th><th>Net bill total</th><th>Received</th><th>Refunded</th><th>Net received</th></tr></thead><tbody id="dayRows"></tbody></table></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Payment mix</h2><p class="muted small">Customer payments recorded in this period</p></div></div><div id="paymentModes" class="payment-modes"></div><div id="adjustments" class="adjustments"></div></section></div>
+      </section>
+      <section id="orders" class="panel" hidden><div class="panel-heading"><div><h2>Order register</h2><p id="orderCount" class="muted small"></p></div><button id="exportOrders" class="secondary">↓ Orders CSV</button></div>
+        <form id="searchForm" class="search"><label for="search">Search orders</label><input id="search" type="search" placeholder="Order number, invoice, customer name or phone" maxlength="100"><button class="secondary" type="submit">Search</button></form>
+        <div class="table-wrap"><table><thead><tr><th>Booked · IST</th><th>Store</th><th>Order / Invoice</th><th>Customer</th><th>Status</th><th>Gross</th><th>Discount</th><th>GST</th><th>Bill total</th><th>Recorded paid</th><th>Current due</th><th>Details</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+        <div class="pagination"><button id="previous" class="secondary">← Previous</button><span id="pageLabel" class="muted small"></span><button id="next" class="secondary">Next →</button></div>
+      </section>
+      <section id="accounts" class="panel" hidden><div class="panel-heading"><div><h2>Finance accounts</h2><p class="muted small">Dedicated logins with read access to all store reports.</p></div><button id="addAccount" class="primary">+ Add Finance account</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody id="accountRows"></tbody></table></div></section>
+      <footer class="footer">WhiteFox Finance <span>Amounts in INR · *Dues relate to selected bookings · Maximum date range: 366 days</span></footer>
+    </main>
+  </div>
+  <dialog id="detailDialog"><div class="dialog-header"><h2 id="detailTitle">Order details</h2><button data-close="detailDialog" class="icon-button" aria-label="Close order details">×</button></div><div id="detailBody"></div></dialog>
+  <dialog id="accountDialog"><div class="dialog-header"><h2>Add Finance account</h2><button data-close="accountDialog" class="icon-button" aria-label="Close account form">×</button></div><form id="accountForm" class="account-form"><label>Name<input id="newName" required maxlength="120" autocomplete="name"></label><label>Email<input id="newEmail" type="email" required maxlength="254" autocomplete="off"></label><label>Initial password<input id="newPassword" type="password" required minlength="12" maxlength="72" autocomplete="new-password"><span class="muted small">At least 12 characters; share privately with the employee.</span></label><p id="accountError" class="error" role="alert" hidden></p><button id="createAccount" type="submit" class="primary">Create Finance account</button></form></dialog>
+</body></html>
